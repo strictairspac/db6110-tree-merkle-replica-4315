@@ -31,7 +31,7 @@ def review_detail(run_id: int):
         return reviews.get(db, run_id)
 
 
-@router.post("/{run_id}/review", response_model=ReviewEntry, status_code=201)
+@router.post("/{run_id}/review", status_code=201)
 def sign(run_id: int, form: ReviewInput, user=Depends(reviewer)):
     return new_review(run_id, form, user)
 
